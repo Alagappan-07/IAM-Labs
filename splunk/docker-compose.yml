@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  splunk:
+    image: splunk/splunk:latest
+    environment:
+      - SPLUNK_START_ARGS=--accept-license
+      - SPLUNK_PASSWORD=ChangeMe123!
+    ports:
+      - "8000:8000"
+      - "8089:8089"
+      - "1514:514/udp"
+    volumes:
+      - ./splunk-data:/opt/splunk/var
+    restart: unless-stopped
